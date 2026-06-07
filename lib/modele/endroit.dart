@@ -12,12 +12,13 @@ class Endroit {
   final String? adresse;
 
   Endroit({
+    String? id,
     required this.nom,
     required this.image,
     this.latitude,
     this.longitude,
     this.adresse,
-  }) : id = uuid.v4();
+  }) : id = id ?? uuid.v4();
 
   bool get aLocalisation {
     return latitude != null && longitude != null;

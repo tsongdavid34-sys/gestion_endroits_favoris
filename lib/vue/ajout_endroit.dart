@@ -33,7 +33,7 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
     });
   }
 
-  void _enregistrerEndroit() {
+  void _enregistrerEndroit() async {
     final nomSaisi = _nomController.text;
 
     if (nomSaisi.isEmpty || _imageSelectionnee == null) {
@@ -43,7 +43,7 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
       return;
     }
 
-    ref.read(endroitsProvider.notifier).ajouterEndroit(
+    await ref.read(endroitsProvider.notifier).ajouterEndroit(
           nomSaisi,
           _imageSelectionnee!,
           _latitude,
@@ -51,6 +51,7 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
           _adresse,
         );
 
+    if (!mounted) return;
     Navigator.of(context).pop();
   }
 
